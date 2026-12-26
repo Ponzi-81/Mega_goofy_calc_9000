@@ -33,7 +33,7 @@ output{display:block;min-height:3.2em;background:var(--mint);color:#2b0a4a;borde
 <button class="big" onclick="grab('MegaCalc.exe')">🟦 Get it for Windows</button>
 <button class="big" onclick="grab('MegaCalc-mac-apple.zip')">🍎 Mac (Apple chip)</button>
 <p><button onclick="grab('MegaCalc-mac-intel.zip')">🥔 Older Intel Mac</button></p>
-<p id="msg" role="status">Free. No Python needed. Hamster included.</p>
+<p id="msg" role="status">Free. No bloat. Hamster included.</p>
 
 <div class="calc"><output id="out" aria-live="polite">Try me. I dare you.</output><div class="keys" id="keys"></div></div>
 
@@ -52,7 +52,7 @@ output{display:block;min-height:3.2em;background:var(--mint);color:#2b0a4a;borde
 <div id="ham" aria-hidden="true">🐹</div>
 <script>
 // CHANGE THIS to your GitHub username and repository name
-const REPO="YOUR-USERNAME/megacalc";
+const REPO="Solomon81/megacalc";
 function grab(file){
   const msg=document.getElementById("msg");
   if(REPO.startsWith("YOUR-")){msg.textContent="The hamster has no address yet. Set REPO in this file.";return}
