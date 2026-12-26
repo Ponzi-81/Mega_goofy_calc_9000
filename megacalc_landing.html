@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEGACALC 9000: now with hamster</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe45c;--ink:#2b0a4a;--pink:#ff5fa2;--mint:#7cf0c2;--card:#fffdf2;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#2b0a4a;--ink:#fff3b0;--card:#43176b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 1.15rem/1.5 "Comic Neue","Comic Sans MS",cursive;text-align:center;overflow-x:hidden}
+main{max-width:760px;margin:auto;padding:32px 20px 100px}
+h1,h2{font-family:"Bagel Fat One",Impact,sans-serif;font-weight:400;line-height:1;margin:.3em 0}
+h1{font-size:clamp(3.2rem,13vw,7rem);transform:rotate(-3deg)}
+h2{font-size:2.2rem;margin-top:2.2em}
+button{font:inherit;cursor:pointer;border:4px solid var(--ink);border-radius:999px;background:var(--mint);color:#2b0a4a;padding:10px 20px;box-shadow:0 6px 0 var(--ink)}
+button:active{transform:translateY(6px);box-shadow:none}
+button:focus-visible{outline:4px dashed var(--pink);outline-offset:5px}
+.big{background:var(--pink);font:2rem "Bagel Fat One",Impact,sans-serif;padding:18px 36px;margin:20px 0;animation:wob 2s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(3deg) scale(1.05)}}
+.calc{background:var(--card);border:5px solid var(--ink);border-radius:40px 12px 40px 12px;padding:18px;max-width:340px;margin:24px auto;transform:rotate(2deg)}
+output{display:block;min-height:3.2em;background:var(--mint);color:#2b0a4a;border-radius:14px;padding:10px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.keys button{padding:8px 0;border-radius:16px}
+#ham{position:fixed;bottom:8px;left:0;font-size:3rem;animation:run 9s linear infinite alternate}
+@keyframes run{to{left:calc(100vw - 4rem)}}
+.drop{position:fixed;top:-40px;font-size:2rem;pointer-events:none;animation:fall 2.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(500deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.drop{display:none}}
+</style></head><body>
+<main>
+<h1>MEGACALC 9000</h1>
+<p>The only calculator supervised by a hamster. He is not qualified.</p>
+<button class="big" onclick="grab('MegaCalc.exe')">🪟 Get it for Windows</button>
+<button class="big" onclick="grab('MegaCalc-mac-apple.zip')">🍎 Mac (Apple chip)</button>
+<p><button onclick="grab('MegaCalc-mac-intel.zip')">🥔 Older Intel Mac</button></p>
+<p id="msg" role="status">Free. No Python needed. Hamster included.</p>
+
+<div class="calc"><output id="out" aria-live="polite">Try me. I dare you.</output><div class="keys" id="keys"></div></div>
+
+<h2>Features nobody asked for</h2>
+<p>A button that flees from you. Answers measured in bananas. Toast mode. A self-destruct sequence with a very small budget. Also it does actual math, which surprised everyone.</p>
+
+<h2>How to summon it</h2>
+<p>Windows: open the file. If a blue warning appears, choose More info, then Run anyway.</p>
+<p>Mac: unzip and open it. If it’s blocked, go to System Settings, Privacy &amp; Security, then Open Anyway.</p>
+<p>The warnings appear because the hamster has not paid for a code signing certificate.</p>
+
+<h2>Totally real reviews from imaginary creatures</h2>
+<p>“I put in 2+2 and received banana.” A confused wizard<br>“10/10, would be chased by button again.” A goose</p>
+<p><button onclick="rain()">Do not press this</button></p>
+</main>
+<div id="ham" aria-hidden="true">🐹</div>
+<script>
+// CHANGE THIS to your GitHub username and repository name
+const REPO="YOUR-USERNAME/megacalc";
+function grab(file){
+  const msg=document.getElementById("msg");
+  if(REPO.startsWith("YOUR-")){msg.textContent="The hamster has no address yet. Set REPO in this file.";return}
+  msg.textContent="Yeet! Your hamster is on the way.";
+  rain();
+  location.href=`https://github.com/${REPO}/releases/latest/download/${file}`;
+}
+function rain(){
+  for(let i=0;i<35;i++){
+    const d=document.createElement("span");d.className="drop";
+    d.textContent=["🍌","🐹","🍞","➗"][i%4];
+    d.style.left=Math.random()*95+"vw";d.style.animationDelay=Math.random()+"s";
+    document.body.append(d);setTimeout(()=>d.remove(),4000);
+  }
+}
+const silly=["Probably 7","Banana.","Ask the hamster","Yes","Too mathy, try later","Toast","Your answer is in another castle… of numbers"];
+let typed="";
+for(const k of "789÷456×123−0.=+"){
+  const b=document.createElement("button");b.textContent=k;
+  b.onclick=()=>{
+    const out=document.getElementById("out");
+    if(k==="="){out.textContent=silly[Math.floor(Math.random()*silly.length)];typed=""}
+    else{typed+=k;out.textContent=typed}
+  };
+  document.getElementById("keys").append(b);
+}
+</script>
+</body></html>

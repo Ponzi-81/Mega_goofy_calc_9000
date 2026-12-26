@@ -1,0 +1,43 @@
+name: Build MegaCalc
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [mega_calculator.py, .github/workflows/build.yml]
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - {os: windows-latest, out: MegaCalc.exe}
+          - {os: macos-latest, out: MegaCalc-mac-apple.zip}
+          - {os: macos-15-intel, out: MegaCalc-mac-intel.zip}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install customtkinter pyinstaller
+      - name: Build Windows
+        if: runner.os == 'Windows'
+        run: python -m PyInstaller --onefile --windowed --name MegaCalc --collect-all customtkinter mega_calculator.py
+      - name: Build Mac
+        if: runner.os == 'macOS'
+        run: |
+          python -m PyInstaller --windowed --name MegaCalc --collect-all customtkinter mega_calculator.py
+          ditto -c -k --keepParent dist/MegaCalc.app dist/${{ matrix.out }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.out }}
+          path: dist/${{ matrix.out }}
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: files, merge-multiple: true}
+      - run: gh release create "v${{ github.run_number }}" files/* --repo "${{ github.repository }}" --title "MegaCalc v${{ github.run_number }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
